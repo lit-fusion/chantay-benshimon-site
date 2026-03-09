@@ -5,12 +5,39 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Chantay Ben Shimon | Conflict Resolution & Mediation</title>
   <meta name="description" content="Chantay Ben Shimon — Conflict resolution specialist, mediator, and negotiation educator. Helping organizations, teams, and communities transform conflict into connection.">
+  <meta property="og:title" content="Chantay Ben Shimon | Conflict Resolution & Mediation">
+  <meta property="og:description" content="Helping organizations, teams, and communities transform conflict into connection.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/portrait.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕊️</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
+  <!-- VERSION SWITCHER -->
+  <div class="version-switcher" id="versionSwitcher">
+    <span class="vs-label">Compare versions:</span>
+    <button class="vs-btn" data-version="v1">V1 — Clean</button>
+    <button class="vs-btn" data-version="v2">V2 — Animated</button>
+    <button class="vs-btn active" data-version="v3">V3 — Full Experience</button>
+    <button class="vs-collapse" id="vsCollapse" aria-label="Collapse">&#x25B2;</button>
+  </div>
+  <button class="vs-reopen" id="vsReopen">&#x25BC; Compare versions</button>
+
+  <!-- PAGE LOADER -->
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-text">Chantay <span>Ben Shimon</span></div>
+  </div>
+
+  <!-- SCROLL PROGRESS BAR -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- STICKY CTA -->
+  <a href="#contact" class="sticky-cta" id="stickyCta">Book a Consultation</a>
 
   <!-- NAVBAR -->
   <nav class="navbar" id="navbar">
@@ -31,12 +58,14 @@
 
   <!-- HERO -->
   <section class="hero">
+    <canvas id="heroParticles"></canvas>
     <div class="hero-overlay"></div>
+    <div class="hero-glow" id="heroGlow"></div>
     <div class="hero-content">
-      <p class="hero-eyebrow">Conflict Resolution & Mediation</p>
-      <h1>Transform Conflict<br>Into <em>Connection</em></h1>
-      <p class="hero-sub">I help organizations, teams, and communities navigate their toughest conversations — so they can move from tension to trust.</p>
-      <div class="hero-btns">
+      <p class="hero-eyebrow hero-reveal">Conflict Resolution & Mediation</p>
+      <h1 class="hero-reveal" style="transition-delay: 0.15s">Transform Conflict<br>Into <em>Connection</em></h1>
+      <p class="hero-sub hero-reveal" style="transition-delay: 0.35s">I help organizations, teams, and communities navigate their toughest conversations — so they can move from tension to trust.</p>
+      <div class="hero-btns hero-reveal" style="transition-delay: 0.55s">
         <a href="#contact" class="btn btn-primary">Book a Consultation</a>
         <a href="#services" class="btn btn-outline">Explore Services</a>
       </div>
@@ -134,7 +163,7 @@
 
     <div class="services-grid">
       <!-- Service 1 -->
-      <div class="service-card fade-up">
+      <div class="service-card fade-up stagger-1 tilt-card">
         <div class="service-icon">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/></svg>
         </div>
@@ -149,7 +178,7 @@
       </div>
 
       <!-- Service 2 -->
-      <div class="service-card fade-up">
+      <div class="service-card fade-up stagger-2 tilt-card">
         <div class="service-icon">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2zM22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
         </div>
@@ -164,7 +193,7 @@
       </div>
 
       <!-- Service 3 -->
-      <div class="service-card fade-up">
+      <div class="service-card fade-up stagger-3 tilt-card">
         <div class="service-icon">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
         </div>
@@ -179,7 +208,7 @@
       </div>
 
       <!-- Service 4 -->
-      <div class="service-card fade-up">
+      <div class="service-card fade-up stagger-4 tilt-card">
         <div class="service-icon">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
         </div>
@@ -204,7 +233,7 @@
     </div>
 
     <div class="offers-grid">
-      <div class="offer-card offer-featured fade-up">
+      <div class="offer-card offer-featured fade-up stagger-1 tilt-card">
         <div class="offer-badge">Most Popular</div>
         <h3>The Peace Table</h3>
         <p class="offer-tagline">90-Day Organizational Transformation</p>
@@ -220,7 +249,7 @@
         <a href="#contact" class="btn btn-primary">Inquire</a>
       </div>
 
-      <div class="offer-card fade-up">
+      <div class="offer-card fade-up stagger-2 tilt-card">
         <h3>Bridge Builder</h3>
         <p class="offer-tagline">Half-Day Intensive Workshop</p>
         <div class="divider"></div>
@@ -234,7 +263,7 @@
         <a href="#contact" class="btn btn-outline">Inquire</a>
       </div>
 
-      <div class="offer-card fade-up">
+      <div class="offer-card fade-up stagger-3 tilt-card">
         <h3>Resolve Retainer</h3>
         <p class="offer-tagline">Monthly Mediation Partnership</p>
         <div class="divider"></div>
@@ -338,27 +367,27 @@
       <p class="section-label">Is This For You?</p>
       <h2>I work with people who are ready to do things differently.</h2>
       <div class="for-grid">
-        <div class="for-item">
+        <div class="for-item fade-up stagger-1">
           <h4>HR Leaders & People Ops</h4>
           <p>Tired of putting out fires? Let's build systems that prevent them.</p>
         </div>
-        <div class="for-item">
+        <div class="for-item fade-up stagger-2">
           <h4>Business Owners & Executives</h4>
           <p>Your team's performance is only as strong as their ability to communicate through tension.</p>
         </div>
-        <div class="for-item">
+        <div class="for-item fade-up stagger-3">
           <h4>Schools & Universities</h4>
           <p>Equip students and staff with lifelong conflict resolution and negotiation skills.</p>
         </div>
-        <div class="for-item">
+        <div class="for-item fade-up stagger-4">
           <h4>Nonprofits & NGOs</h4>
           <p>Multicultural teams need more than good intentions — they need shared tools.</p>
         </div>
-        <div class="for-item">
+        <div class="for-item fade-up stagger-5">
           <h4>Families in Transition</h4>
           <p>Navigate divorce, co-parenting, or family business disputes with dignity and care.</p>
         </div>
-        <div class="for-item">
+        <div class="for-item fade-up stagger-6">
           <h4>Communities</h4>
           <p>Build bridges across cultural, political, and neighborhood divides.</p>
         </div>
@@ -453,13 +482,19 @@
   </footer>
 
   <script>
-    // Mobile nav
+    // ── PAGE LOADER ──
+    window.addEventListener('load', () => {
+      const loader = document.getElementById('pageLoader');
+      loader.classList.add('loaded');
+      setTimeout(() => { loader.style.display = 'none'; }, 800);
+      document.body.classList.add('loaded');
+    });
+
+    // ── MOBILE NAV ──
     document.getElementById('navToggle').addEventListener('click', () => {
       document.getElementById('navMenu').classList.toggle('open');
       document.getElementById('navToggle').classList.toggle('active');
     });
-
-    // Close nav on link click
     document.querySelectorAll('.nav-menu a').forEach(link => {
       link.addEventListener('click', () => {
         document.getElementById('navMenu').classList.remove('open');
@@ -467,46 +502,292 @@
       });
     });
 
-    // Navbar scroll
+    // ── NAVBAR SCROLL + PROGRESS BAR + STICKY CTA ──
     const navbar = document.getElementById('navbar');
+    const stickyCta = document.getElementById('stickyCta');
+    const heroSection = document.querySelector('.hero');
+    const scrollProgress = document.getElementById('scrollProgress');
+
     window.addEventListener('scroll', () => {
+      // Navbar
       navbar.classList.toggle('scrolled', window.scrollY > 60);
+
+      // Sticky CTA
+      const heroBottom = heroSection.offsetTop + heroSection.offsetHeight;
+      stickyCta.classList.toggle('visible', window.scrollY > heroBottom);
+
+      // Scroll progress bar
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      scrollProgress.style.width = progress + '%';
     });
 
-    // Scroll animations
+    // ── SCROLL ANIMATIONS ──
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
+        if (entry.isIntersecting) entry.target.classList.add('visible');
       });
     }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
     document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
 
-    // Smooth scroll
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function(e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // ── ANIMATED STAT COUNTERS ──
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !entry.target.dataset.animated) {
+          entry.target.dataset.animated = 'true';
+          const text = entry.target.textContent.trim();
+          const match = text.match(/^([\$]?)([\d.]+)\s*(.*)$/);
+          if (match) {
+            const prefix = match[1];
+            const num = parseFloat(match[2]);
+            const suffix = match[3];
+            const el = entry.target;
+            const duration = 2000;
+            const start = performance.now();
+            const isFloat = match[2].includes('.');
+            function tick(now) {
+              const progress = Math.min((now - start) / duration, 1);
+              const eased = 1 - Math.pow(1 - progress, 3);
+              const current = isFloat
+                ? (num * eased).toFixed(1)
+                : Math.floor(num * eased);
+              el.textContent = prefix + current + suffix;
+              if (progress < 1) requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+          }
+        }
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.stat-number').forEach(el => statsObserver.observe(el));
+
+    // ── PARALLAX ON IMAGES ──
+    const parallaxImages = document.querySelectorAll('.about-image img, .credentials-image img');
+    window.addEventListener('scroll', () => {
+      parallaxImages.forEach(img => {
+        const rect = img.getBoundingClientRect();
+        const inView = rect.top < window.innerHeight && rect.bottom > 0;
+        if (inView) {
+          const center = rect.top + rect.height / 2;
+          const offset = (center - window.innerHeight / 2) * 0.08;
+          img.style.transform = `translateY(${offset}px) scale(1.05)`;
         }
       });
     });
 
-    // Form handler
+    // ── 3D TILT ON CARDS ──
+    document.querySelectorAll('.tilt-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -6;
+        const rotateY = ((x - centerX) / centerX) * 6;
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+
+    // ── CURSOR GLOW (HERO) ──
+    const heroGlow = document.getElementById('heroGlow');
+    if (heroGlow) {
+      heroSection.addEventListener('mousemove', (e) => {
+        const rect = heroSection.getBoundingClientRect();
+        heroGlow.style.left = (e.clientX - rect.left) + 'px';
+        heroGlow.style.top = (e.clientY - rect.top) + 'px';
+      });
+    }
+
+    // ── HERO PARTICLES ──
+    (function() {
+      const canvas = document.getElementById('heroParticles');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      let w, h;
+
+      function resize() {
+        const hero = canvas.parentElement;
+        w = canvas.width = hero.offsetWidth;
+        h = canvas.height = hero.offsetHeight;
+      }
+
+      function createParticles() {
+        particles = [];
+        const count = Math.floor((w * h) / 12000);
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: Math.random() * 2 + 0.5,
+            dx: (Math.random() - 0.5) * 0.3,
+            dy: (Math.random() - 0.5) * 0.3,
+            opacity: Math.random() * 0.4 + 0.1
+          });
+        }
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        particles.forEach(p => {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(201, 168, 76, ${p.opacity})`;
+          ctx.fill();
+          p.x += p.dx;
+          p.y += p.dy;
+          if (p.x < -10) p.x = w + 10;
+          if (p.x > w + 10) p.x = -10;
+          if (p.y < -10) p.y = h + 10;
+          if (p.y > h + 10) p.y = -10;
+        });
+
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 120) {
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.strokeStyle = `rgba(201, 168, 76, ${0.06 * (1 - dist / 120)})`;
+              ctx.lineWidth = 0.5;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+
+      resize();
+      createParticles();
+      draw();
+      window.addEventListener('resize', () => { resize(); createParticles(); });
+    })();
+
+    // ── SMOOTH SCROLL ──
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    // ── FORM HANDLER ──
     function handleSubmit(e) {
       e.preventDefault();
       const btn = e.target.querySelector('button[type="submit"]');
       btn.textContent = 'Message Sent!';
       btn.style.background = '#2d6a4f';
-      setTimeout(() => {
-        btn.textContent = 'Send Message';
-        btn.style.background = '';
-        e.target.reset();
-      }, 3000);
+      setTimeout(() => { btn.textContent = 'Send Message'; btn.style.background = ''; e.target.reset(); }, 3000);
       return false;
     }
+
+    // ── VERSION SWITCHER ──
+    (function() {
+      const switcher = document.getElementById('versionSwitcher');
+      const btns = switcher.querySelectorAll('.vs-btn');
+      const collapseBtn = document.getElementById('vsCollapse');
+      const reopenBtn = document.getElementById('vsReopen');
+      let particlesRunning = true;
+      let tiltActive = true;
+
+      // Store original stat values for re-animation
+      const statEls = document.querySelectorAll('.stat-number');
+      const originalStats = [];
+      statEls.forEach(el => originalStats.push(el.textContent.trim()));
+
+      function setVersion(version) {
+        // Remove all version classes
+        document.body.classList.remove('v1', 'v2', 'v3');
+        document.body.classList.add(version);
+
+        // Update button states
+        btns.forEach(b => b.classList.toggle('active', b.dataset.version === version));
+
+        // Handle canvas visibility (stop/start drawing)
+        const canvas = document.getElementById('heroParticles');
+        if (version === 'v1') {
+          canvas.style.display = 'none';
+        } else {
+          canvas.style.display = '';
+        }
+
+        // Handle tilt - disable mousemove listeners for v1/v2
+        if (version === 'v1' || version === 'v2') {
+          document.querySelectorAll('.tilt-card').forEach(card => {
+            card.style.transform = '';
+          });
+        }
+
+        // Reset fade-ups for v1 (make them instantly visible)
+        if (version === 'v1') {
+          document.querySelectorAll('.fade-up').forEach(el => {
+            el.classList.add('visible');
+          });
+        }
+
+        // For v2, re-trigger fade-ups but without stagger
+        if (version === 'v2') {
+          document.querySelectorAll('.fade-up').forEach(el => {
+            el.classList.remove('visible');
+            // Small delay then re-observe
+            setTimeout(() => observer.observe(el), 50);
+          });
+        }
+
+        // For v3, re-trigger everything
+        if (version === 'v3') {
+          document.querySelectorAll('.fade-up').forEach(el => {
+            el.classList.remove('visible');
+            setTimeout(() => observer.observe(el), 50);
+          });
+        }
+
+        // Reset stat counters for v2/v3 re-animation
+        if (version !== 'v1') {
+          statEls.forEach((el, i) => {
+            el.textContent = originalStats[i];
+            delete el.dataset.animated;
+            statsObserver.observe(el);
+          });
+        }
+
+        // Reset parallax images for v1
+        if (version === 'v1') {
+          parallaxImages.forEach(img => { img.style.transform = ''; });
+        }
+
+        // Scroll to top for clean comparison
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      btns.forEach(btn => {
+        btn.addEventListener('click', () => setVersion(btn.dataset.version));
+      });
+
+      // Collapse/expand
+      collapseBtn.addEventListener('click', () => {
+        switcher.classList.add('collapsed');
+        reopenBtn.style.display = 'block';
+        document.body.classList.add('vs-hidden');
+      });
+      reopenBtn.addEventListener('click', () => {
+        switcher.classList.remove('collapsed');
+        reopenBtn.style.display = 'none';
+        document.body.classList.remove('vs-hidden');
+      });
+
+      // Start on V3
+      document.body.classList.add('v3');
+    })();
   </script>
 </body>
 </html>
